@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "QuiteHours",
+    "slug": "quitehours",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "quitehours",
+    "userInterfaceStyle": "automatic",
+    "android": {
+      "package": "com.quitehours.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1B4332"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION"
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "QuiteHours uses your location only when you tap 'Use Current Location' to find peaceful places nearby."
+        }
+      ],
+      "expo-notifications"
+    ]
+  }
+}
