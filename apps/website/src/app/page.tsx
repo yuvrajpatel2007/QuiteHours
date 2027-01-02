@@ -553,22 +553,27 @@ export default function HomePage() {
                     : 'Enter a city above, click "Near me", or choose a place category from the left panel to see real places and open them on the map.'}
                 </p>
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
-                  {['cafe', 'library', 'park', 'study_space'].map((catId) => (
+                  {[
+                    { id: 'cafe', label: 'Cafes' },
+                    { id: 'library', label: 'Libraries' },
+                    { id: 'park', label: 'Parks' },
+                    { id: 'study_space', label: 'Study Spaces' },
+                  ].map((cat) => (
                     <button
-                      key={catId}
+                      key={cat.id}
                       type="button"
                       onClick={() => {
-                        setSelectedCategory(catId as PlaceCategory);
+                        setSelectedCategory(cat.id as PlaceCategory);
                         executeSearch({
-                          category: catId as PlaceCategory,
-                          query: catId.replace('_', ' '),
+                          category: cat.id as PlaceCategory,
+                          query: cat.id.replace('_', ' '),
                           city: cityInput.trim() || location.city || undefined,
                           useAi: false,
                         });
                       }}
-                      className="rounded-full border border-[#C69C72] bg-[#F3E9DD] px-4 py-1.5 text-xs font-semibold capitalize text-[#4A2E20] transition hover:bg-[#A65D37] hover:text-[#FBF5EE] dark:border-[#6E4D36] dark:bg-[#2E211B] dark:text-[#F7EFE7]"
+                      className="rounded-full border border-[#C69C72] bg-[#F3E9DD] px-4 py-1.5 text-xs font-semibold text-[#4A2E20] transition hover:bg-[#A65D37] hover:text-[#FBF5EE] dark:border-[#6E4D36] dark:bg-[#2E211B] dark:text-[#F7EFE7]"
                     >
-                      Explore {catId.replace('_', ' ')}s
+                      Explore {cat.label}
                     </button>
                   ))}
                 </div>

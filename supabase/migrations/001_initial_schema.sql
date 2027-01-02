@@ -119,7 +119,7 @@ create trigger trg_preferences_updated_at
   before update on public.user_preferences
   for each row execute function public.set_updated_at();
 
--- AUTO-CREATE PROFILE & PREFERENCES ON SIGNUP
+-- AUTO-CREATE PROFILE & PREFERENCES ON SIGNUP    
 create or replace function public.handle_new_user()
 returns trigger
 language plpgsql

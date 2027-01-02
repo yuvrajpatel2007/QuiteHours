@@ -2,7 +2,7 @@ import path from 'node:path';
 import dotenv from 'dotenv';
 
 // Load root .env first, then backend/.env if present
-dotenv.config({ path: path.resolve(process.cwd(), '../../.env') });
+dotenv.config({ path: path.resolve(process.cwd(), '../.env') });
 dotenv.config({ path: path.resolve(process.cwd(), '.env') });
 
 export const env = {

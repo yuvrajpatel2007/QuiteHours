@@ -87,7 +87,7 @@ export function PlaceMapPanel({
               Interactive Map Ready
             </p>
             <p className="mt-1 max-w-[240px] text-xs leading-relaxed">
-              Enter a city, tap &ldquo;Use Current Location&rdquo;, or select any place
+              Enter a city, tap &ldquo;Near me&rdquo;, or select any place
               from the middle list to view its exact location here.
             </p>
           </div>
